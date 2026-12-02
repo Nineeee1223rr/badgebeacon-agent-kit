@@ -1,0 +1,45 @@
+{
+  "name": "Form / LMS Completion -> BadgeBeacon Certificate",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "course-completed",
+        "httpMethod": "POST",
+        "responseMode": "onReceived"
+      },
+      "id": "form-webhook",
+      "name": "Course / Form Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.badgebeacon.com/api/certificates/issue",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-API-Key", "value": "={{ $env.BADGEBEACON_API_KEY || 'REPLACE_WITH_YOUR_API_KEY' }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"templateId\": 1,\n  \"autoEmail\": true,\n  \"recipients\": [\n    {\n      \"holderName\": \"{{ $json.holderName || $json.name }}\",\n      \"holderEmail\": \"{{ $json.holderEmail || $json.email }}\"\n    }\n  ]\n}"
+      },
+      "id": "badgebeacon-issue",
+      "name": "Issue BadgeBeacon Certificate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [640, 260]
+    }
+  ],
+  "connections": {
+    "Course / Form Webhook": {
+      "main": [[{ "node": "Issue BadgeBeacon Certificate", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

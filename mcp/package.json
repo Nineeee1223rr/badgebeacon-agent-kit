@@ -1,0 +1,32 @@
+{
+  "name": "@badgebeacon/mcp",
+  "version": "2.0.0",
+  "description": "Official BadgeBeacon MCP server — verify certificates, validate Open Badges 2.0/3.0, and issue Ed25519-signed digital credentials from Claude, Cursor, Codex, Antigravity, and AI agents.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "badgebeacon-mcp": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "digital-certificates",
+    "open-badges",
+    "verifiable-credentials",
+    "ed25519",
+    "badgebeacon",
+    "ai-agent"
+  ],
+  "homepage": "https://badgebeacon.com/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nineeee1223rr/badgebeacon-agent-kit.git"
+  }
+}
