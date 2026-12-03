@@ -1,0 +1,17 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      badgebeaconApiKey:
+        type: string
+        title: BadgeBeacon API Key (optional)
+        description: Required only for issuer tools (list_templates, list_certificates, issue_certificate, revoke_certificate). Leave blank for free public verification & Open Badges 2.0/3.0 validation.
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "@badgebeacon/mcp"],
+      env: config.badgebeaconApiKey
+        ? { BADGEBEACON_API_KEY: config.badgebeaconApiKey }
+        : {}
+    })
