@@ -3,13 +3,16 @@ name: Publish to MCP Registry
 # Publishes server.json to the Official MCP Registry via GitHub OIDC.
 # No secrets needed: the OIDC token proves this workflow runs in
 # Nineeee1223rr/badgebeacon-agent-kit, which owns the
-# io.github.nineeee1223rr namespace. (The interactive `mcp-publisher login
+# io.github.Nineeee1223rr namespace. (The interactive `mcp-publisher login
 # github` device flow only grants the personal namespace of whoever
 # authorizes it, so it cannot publish this server.)
+#
+# Triggers on release (published) so the Registry entry follows each npm
+# release. The npm publish workflow runs on the same release, so this job
+# waits until the new package version is live on npm before publishing.
 on:
-  push:
-    branches: [main]
-    paths: [server.json]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -36,5 +39,20 @@ jobs:
             --certificate-oidc-issuer "https://token.actions.githubusercontent.com" "$archive"
           tar xzf "$archive" mcp-publisher
       - run: ./mcp-publisher validate
+      - name: Wait for the npm package version to go live
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./server.json').version")
+          echo "Waiting for @badgebeacon/mcp@$version on npm..."
+          for i in $(seq 1 30); do
+            if curl -fsSL "https://registry.npmjs.org/@badgebeacon/mcp/$version" -o /dev/null; then
+              echo "npm @badgebeacon/mcp@$version is live."
+              exit 0
+            fi
+            echo "not live yet (attempt $i/30), waiting 10s..."
+            sleep 10
+          done
+          echo "Timed out waiting for @badgebeacon/mcp@$version on npm." >&2
+          exit 1
       - run: ./mcp-publisher login github-oidc
       - run: ./mcp-publisher publish

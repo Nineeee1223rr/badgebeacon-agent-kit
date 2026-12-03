@@ -1,7 +1,7 @@
 {
   "name": "@badgebeacon/mcp",
-  "mcpName": "io.github.nineeee1223rr/badgebeacon",
-  "version": "2.0.1",
+  "mcpName": "io.github.Nineeee1223rr/badgebeacon",
+  "version": "2.0.2",
   "description": "Official BadgeBeacon MCP server — verify certificates, validate Open Badges 2.0/3.0, and issue Ed25519-signed digital credentials from Claude, Cursor, Codex, Antigravity, and AI agents.",
   "type": "module",
   "license": "MIT",
