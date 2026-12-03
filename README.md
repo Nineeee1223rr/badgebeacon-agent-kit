@@ -1,3 +1,9 @@
+<p align="left">
+  <a href="https://badgebeacon.com">
+    <img src="https://badgebeacon.com/logos/badgebeacon-wordmark.png" alt="BadgeBeacon" height="38" />
+  </a>
+</p>
+
 # BadgeBeacon Agent Kit (MCP · Skills · n8n · OpenAPI)
 
 Open-source distribution kit for connecting **Claude, Cursor, Windsurf, Codex, Antigravity, OpenAI Agents, n8n, Zapier, and Make** to [BadgeBeacon](https://badgebeacon.com).

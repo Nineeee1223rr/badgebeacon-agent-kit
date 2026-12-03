@@ -1,3 +1,9 @@
+<p align="left">
+  <a href="https://badgebeacon.com">
+    <img src="https://badgebeacon.com/logos/badgebeacon-wordmark.png" alt="BadgeBeacon" height="38" />
+  </a>
+</p>
+
 # @badgebeacon/mcp
 
 Official MCP server for [BadgeBeacon](https://badgebeacon.com) — verify certificates, validate third-party Open Badges 2.0/3.0 & VC-JWT credentials, and issue Ed25519-signed digital certificates from Claude, Cursor, Codex, Antigravity, and AI agents.
