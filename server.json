@@ -3,7 +3,7 @@
   "name": "io.github.nineeee1223rr/badgebeacon",
   "title": "BadgeBeacon",
   "description": "Verify certificates, validate Open Badges, and issue Ed25519-signed digital credentials.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "websiteUrl": "https://badgebeacon.com/docs/mcp",
   "repository": {
     "url": "https://github.com/Nineeee1223rr/badgebeacon-agent-kit",
@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "identifier": "@badgebeacon/mcp",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "transport": {
         "type": "stdio"
       },
