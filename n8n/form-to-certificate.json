@@ -66,7 +66,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"templateId\": 1,\n  \"autoEmail\": true,\n  \"recipients\": [\n    {\n      \"holderName\": \"{{ $json.holderName || $json.name }}\",\n      \"holderEmail\": \"{{ $json.holderEmail || $json.email }}\"\n    }\n  ]\n}"
+        "jsonBody": "={\n  \"templateId\": 1,\n  \"autoEmail\": true,\n  \"recipients\": [\n    {\n      \"holderName\": \"{{ $json.body.holderName || $json.body.name }}\",\n      \"holderEmail\": \"{{ $json.body.holderEmail || $json.body.email }}\"\n    }\n  ]\n}"
       },
       "id": "badgebeacon-issue",
       "name": "Issue BadgeBeacon Certificate",
