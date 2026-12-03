@@ -8,7 +8,7 @@
   "repository": {
     "url": "https://github.com/Nineeee1223rr/badgebeacon-agent-kit",
     "source": "github",
-    "subfolder": "agent-kit/mcp"
+    "subfolder": "mcp"
   },
   "packages": [
     {
