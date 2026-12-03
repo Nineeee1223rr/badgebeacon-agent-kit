@@ -1,0 +1,37 @@
+name: Publish to npm
+
+# Trusted Publisher (OIDC) release flow for @badgebeacon/mcp.
+# The npm package has a Trusted Publisher configured for this repo +
+# workflow file, so `npm publish` works with NO long-lived token:
+# the workflow only needs `id-token: write` and npm exchanges the
+# GitHub OIDC token for a short-lived publish token.
+# Trigger: create a GitHub Release in this repo. The release tag MUST
+# match the version in mcp/package.json (vX.Y.Z), checked below.
+on:
+  release:
+    types: [published]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check release tag matches package version
+        run: |
+          PKG_VERSION=$(node -p "require('./mcp/package.json').version")
+          if [ "v$PKG_VERSION" != "${{ github.event.release.tag_name }}" ]; then
+            echo "Tag ${{ github.event.release.tag_name }} does not match package version v$PKG_VERSION"
+            exit 1
+          fi
+      # No install step: the package has zero dependencies.
+      - name: Publish @badgebeacon/mcp
+        run: npm publish --access public
+        working-directory: mcp
