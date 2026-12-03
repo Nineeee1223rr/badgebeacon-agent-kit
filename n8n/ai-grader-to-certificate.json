@@ -2,6 +2,37 @@
   "name": "AI Exam Grader (Score >= 80) -> BadgeBeacon Certificate",
   "nodes": [
     {
+      "id": "8df25964-9763-4e57-bf10-1d4e6a8968da",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        40
+      ],
+      "parameters": {
+        "content": "### How it works\n\nThis workflow turns an AI exam grading result into a verifiable digital certificate. An exam platform POSTs a grading result to the webhook; the IF node checks whether the score is 80 or higher; passing results are sent to the BadgeBeacon API, which issues an Ed25519-signed Open Badges 3.0 certificate and emails it to the learner automatically. Scores below 80 end silently with no certificate issued.\n\n### Setup\n\n1. Create a BadgeBeacon API key in Issuer Console > Integrations & Webhooks and set it as the BADGEBEACON_API_KEY environment variable on your n8n host (or replace REPLACE_WITH_YOUR_API_KEY in the HTTP Request node header).\n2. Replace templateId 1 in the HTTP Request node body with your own BadgeBeacon template ID.\n3. Point your exam platform at the webhook URL with score, holderName and holderEmail fields.\n4. Activate the workflow and test with a score of 80 or above.",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "9d3d9083-8099-49c7-89c6-d3357dc62f2a",
+      "name": "Section — Flow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        230
+      ],
+      "parameters": {
+        "content": "## Trigger, gate & issue\n\nWebhook receives the exam result, the IF node passes scores of 80 or higher, and the HTTP Request node issues the BadgeBeacon certificate.",
+        "width": 720,
+        "height": 160,
+        "color": 7
+      }
+    },
+    {
       "parameters": {
         "path": "exam-submission",
         "httpMethod": "POST",
@@ -11,7 +42,10 @@
       "name": "Exam Submission Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [200, 260]
+      "position": [
+        200,
+        260
+      ]
     },
     {
       "parameters": {
@@ -29,7 +63,10 @@
       "name": "Score >= 80?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [420, 260]
+      "position": [
+        420,
+        260
+      ]
     },
     {
       "parameters": {
@@ -38,8 +75,14 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "X-API-Key", "value": "={{ $env.BADGEBEACON_API_KEY || 'REPLACE_WITH_YOUR_API_KEY' }}" },
-            { "name": "Content-Type", "value": "application/json" }
+            {
+              "name": "X-API-Key",
+              "value": "={{ $env.BADGEBEACON_API_KEY || 'REPLACE_WITH_YOUR_API_KEY' }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
           ]
         },
         "sendBody": true,
@@ -50,17 +93,38 @@
       "name": "Issue BadgeBeacon Certificate",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [680, 260]
+      "position": [
+        680,
+        260
+      ]
     }
   ],
   "connections": {
     "Exam Submission Webhook": {
-      "main": [[{ "node": "Score >= 80?", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Score >= 80?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Score >= 80?": {
-      "main": [[{ "node": "Issue BadgeBeacon Certificate", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Issue BadgeBeacon Certificate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
-  "settings": { "executionOrder": "v1" }
+  "settings": {
+    "executionOrder": "v1"
+  }
 }

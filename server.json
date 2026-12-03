@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nineeee1223rr/badgebeacon",
+  "title": "BadgeBeacon",
+  "description": "Verify certificates, validate Open Badges, and issue Ed25519-signed digital credentials.",
+  "version": "2.0.0",
+  "websiteUrl": "https://badgebeacon.com/docs/mcp",
+  "repository": {
+    "url": "https://github.com/Nineeee1223rr/badgebeacon-agent-kit",
+    "source": "github",
+    "subfolder": "agent-kit/mcp"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@badgebeacon/mcp",
+      "version": "2.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BADGEBEACON_API_KEY",
+          "description": "API key for list_templates, list_certificates, issue_certificate and revoke_certificate. Create it in Issuer Console > Integrations & Webhooks. Not required for verify_certificate or validate_open_badge.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.badgebeacon.com/api/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "BadgeBeacon API key, required only for list_templates, list_certificates, issue_certificate and revoke_certificate. Verify and validate work without it.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
